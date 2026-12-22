@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tokenfold — LLM cost optimizer</title>
+    <meta
+      name="description"
+      content="Compare LLM costs across six providers. Model caching, batch pricing and routing without signing up."
+    />
+    <!--meta-->
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/" class="brand"
+          ><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <path
+              fill="#12694d"
+              d="M1 8 17 0 33 8 17 16ZM1 12 17 20 33 12V19L17 27 1 19Z"
+            />
+            <path fill="#74b843" d="M1 23 17 31 33 23 17 34Z" /></svg
+          >Tokenfold</a
+        ><span class="by">by Meterline</span
+        ><button id="prices" class="plain">Pricing sources →</button>
+      </nav>
+    </header>
+    <main id="app"><p>Loading your workspace…</p></main>
+    <dialog id="dialog">
+      <form method="dialog"><button class="plain right">Close ×</button></form>
+      <h2>Pricing sources</h2>
+      <p>Standard USD rates per million tokens · 22 Dec 2026</p>
+      <div id="rates"></div>
+    </dialog>
+    <footer>
+      Tokenfold by Meterline
+      <span>USD · Text tokens only · Estimates, not quotes</span>
+    </footer>
+  </body>
+</html>
