@@ -9,7 +9,7 @@ test('one request cannot hit a warm prefix',()=>assert.equal(quote({...sample,re
 test('frontier constraint',()=>{const r=optimise({...sample,quality:quality[2]});assert.equal(r.chosen.tier,2);assert.equal(r.route,undefined)})
 test('replacement drops original cache and conserves spend',()=>{
 const r=optimise({...sample,quality:quality[0]})
-assert.ok(r.base.cache>0);assert.equal(r.levers.cache,0);assert.equal(r.levers.routing,0)
+assert.ok(r.base.cache>0);assert.notEqual(r.base.m,r.chosen.m);assert.equal(r.levers.cache,r.chosen.cache);assert.notEqual(r.levers.cache,r.base.cache);assert.equal(r.levers.routing,0)
 assert.ok(Math.abs(r.base.list-Object.values(r.levers).reduce((s,x)=>s+x,0)-r.chosen.net*.8)<1e-8)
 })
 test('mixed traffic conserves blended net',()=>{const r=optimise({...sample,model:'Mistral Small 4',batch:0,prefix:0});assert.ok(r.route);assert.ok(Math.abs(r.net-(r.base.net*.7+r.route.net*.3))<1e-8)})

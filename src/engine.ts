@@ -17,7 +17,7 @@ const floor=quality.indexOf(l.quality)
 const choices=models.filter(m=>!m.name.endsWith('off-peak')||l.model.endsWith('off-peak')).map(m=>quote(l,m)).sort((a,b)=>a.net-b.net)
 const eligible=choices.filter(c=>c.tier>=floor)
 const switchTo=eligible.find(c=>c.list<=base.list && c.net<base.net)
-const easy=choices.find(c=>c.tier===0)
+const easy=choices.find(c=>c.tier===0&&c.list<base.list)
 const share=floor===1 && base.tier>=floor && easy && easy.net<base.net?.3:0
 const routed=share && easy?(base.net*(1-share)+easy.net*share):Infinity
 const route=routed<(switchTo??base).net?easy:undefined
