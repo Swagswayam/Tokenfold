@@ -37,7 +37,11 @@ export function optimise(l: Line) {
   const base = quote(l, lookup(l.model));
   const floor = quality.indexOf(l.quality);
   const choices = models
-    .filter((m) => !m.name.endsWith("off-peak") || l.model.endsWith("off-peak"))
+    .filter(
+      (m) =>
+        m.provider !== "DeepSeek" ||
+        m.name.endsWith("off-peak") === l.model.endsWith("off-peak"),
+    )
     .map((m) => quote(l, m))
     .sort((a, b) => a.net - b.net);
   const eligible = choices.filter((c) => c.tier >= floor);

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sample, models, quality } from "./catalog.js";
+import { sample, models, quality, tasks } from "./catalog.js";
 import { quote, optimise, report } from "./engine.js";
 import { intake } from "./schema.js";
 test("published token math", () =>
@@ -59,4 +59,29 @@ test("rejects invented models and non-fields", () => {
 test("rejects empty or impossible workloads", () => {
   assert.throws(() => intake.parse({ lines: [] }));
   assert.throws(() => intake.parse({ lines: [{ ...valid, prefix: 101 }] }));
+});
+test("all rate cards and tasks have three choices and exact attribution", () => {
+  for (const m of models)
+    for (const task of tasks)
+      for (const q of quality)
+        for (const batch of [0, 55, 100]) {
+          const r = optimise({
+            ...sample,
+            model: m.name,
+            task,
+            quality: q,
+            batch,
+          });
+          assert.equal(r.options.length, 3);
+          assert.ok(r.options.every((o) => o.tier >= r.floor));
+          assert.ok(r.final > 0 && r.final <= r.base.list);
+          assert.ok(Object.values(r.levers).every((v) => v >= 0));
+          assert.ok(
+            Math.abs(
+              r.base.list -
+                r.final -
+                Object.values(r.levers).reduce((s, v) => s + v, 0),
+            ) < 1e-7,
+          );
+        }
 });
