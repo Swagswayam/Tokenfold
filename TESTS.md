@@ -1,8 +1,10 @@
 # Automated checks
 
+CI also runs scripts/netlify-ci.mjs against a disposable PostgreSQL 17 service. It applies the migration and invokes the Netlify function directly for readiness, report creation, data retrieval, social tags and PNG rendering. The script rejects any other database URL.
+
 After the build, run `npm run smoke -- http://localhost:3000` against a running server. The script in `scripts/smoke.mjs` checks readiness, assets, report creation, saved inputs and totals, social tags and PNG dimensions. Supply the printed report UUID as a second argument after restarting to verify persistence. GitHub Actions runs both passes against the Docker image with a named volume.
 
-Run npm ci and npm test with Node 24. The suite builds TypeScript and runs Node's test runner. After building, run either file individually with node --test dist/core.test.js or node --test dist/api.test.js.
+Run npm ci and npm test with Node 24. The suite builds TypeScript and runs Node's test runner. After building, run a test file individually with node --test dist/core.test.js or node --test dist/api.test.js.
 
 |Source|Test coverage|
 |---|---|
@@ -25,5 +27,6 @@ Run npm ci and npm test with Node 24. The suite builds TypeScript and runs Node'
 |src/core.test.ts|17. DeepSeek window selection and lack of batch credit|
 |src/api.test.ts|18. Readiness returns only status|
 |src/api.test.ts|19. Reject private fields, nine workloads and foreign origins|
+|src/postgres.test.ts|20. Apply the production migration in PGlite, save and retrieve a report, verify lead isolation and enforce a three-slot quota. Run node --test dist/postgres.test.js after building.|
 
 The API suite uses in-memory SQLite and mock upstream HTTP. Local Chromium smoke checks also covered reload, manual fallback, adding a second provider, mobile overflow and email-disabled status. All 19 tests passed locally and on GitHub Actions for f01e345. The production image passed both smoke checks in CI. Live delivery and deployed Lighthouse remain unverified.

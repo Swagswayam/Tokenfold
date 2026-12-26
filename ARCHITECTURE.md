@@ -17,6 +17,10 @@ flowchart TD
   J --> L[Resend]
 ```
 
+## Netlify deployment
+
+The diagram shows the local Docker path. The Netlify build serves the editor and three browser modules statically. Seven routes use a single function that passes a Web Request and the platform client IP to the shared TypeScript handler. PostgreSQL replaces SQLite for reports, private leads and counters. Each reservation uses one conditional upsert and returns a row only when accepted. A database failure prevents dispatch. Local and hosted storage remain independent.
+
 ## Boundaries
 
 One Node 24 service serves vanilla TypeScript compiled to ES modules. The editor needs a few event handlers and a small fixed catalog. Keeping a framework out avoids hydration and a second build pipeline. The same pure engine runs in the browser if saving fails. Only structured lines go to the report endpoint. Unknown keys are rejected. The results endpoint returns an immutable calculation with a random UUID. HTML card tags and Sharp's PNG use the stored annual savings. Leads reference that ID separately. Raw descriptions go to DeepSeek only on request and are never inserted into SQLite. Browser storage holds the structured draft. Data remains until operator deletion. Establish a retention policy and deletion contact before public use.

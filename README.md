@@ -34,11 +34,19 @@ Export variables in the shell or use the host's secret settings. No dotenv loade
 
 ## Deploy
 
+### Netlify with managed PostgreSQL
+
+Use the repository root as the base directory on a Free team. The build in `netlify.toml` compiles TypeScript and copies only browser files into `site/`. Leave production access public. Netlify applies the schema in `netlify/database/migrations/` and supplies the database connection. Verify that the database is provisioned before testing. The function uses Netlify's client IP and production URL. Do not set DB_PATH or TRUST_PROXY here. Set PUBLIC_URL only for a custom origin.
+
+Keep paid intake keys scoped to production. Use one production database for the quota and a dedicated key. Redeploy after configuring secrets. Check the project usage dashboard because exhausting the free allowance pauses the site. Old SQLite reports are not copied to PostgreSQL.
+
+### Docker with persistent SQLite
+
 For Railway, use the Free plan only if available in your workspace. Connect this repository's main branch as a single Docker service. Attach one persistent volume at `/data` before enabling intake. Generate an HTTPS domain, configure `/healthz` as the health check and redeploy. Verify the logged origin against the browser URL. Use `PUBLIC_URL` for a custom domain. Configure keys through service variables. Check proxy behavior before enabling `TRUST_PROXY`. Monitor disk space and remaining free usage.
 
 After building locally, run `npm run smoke -- https://YOUR-DOMAIN`. This creates a public report using the built-in example. Restart the service, then run `npm run smoke -- https://YOUR-DOMAIN REPORT_UUID` with the ID from the printed link. Both runs should return the same link. The check sends no mail and makes no AI calls.
 
-### Alternative hosting
+### Render
 
 On Render create a Docker web service from main with the included Dockerfile, one instance, a persistent volume mounted at /data writable by UID 1000, and health check path /healthz. This checks SQLite reads. Verify writes separately by saving a report. Set PUBLIC_URL to the HTTPS service origin. Configure the provider keys, sender and appropriate proxy setting. Check persistence through a restart, test a real inbox, inspect the share card and run Lighthouse mobile on the public URL. A disk-backed service may incur hosting costs. Never use an ephemeral filesystem for the daily cap.
 
@@ -46,7 +54,7 @@ On Render create a Docker web service from main with the included Dockerfile, on
 
 1. Vanilla TypeScript keeps the browser small. Changing provider updates only the dependent model menu to preserve keyboard focus.
 2. The server recomputes every shared report. A local calculation remains available when saving fails.
-3. SQLite gives a durable atomic budget on one host. It limits horizontal scaling.
+3. SQLite keeps local and Docker setup small. Netlify uses PostgreSQL to share atomic quotas across function instances.
 4. Batch takes precedence on flexible traffic. Giving up possible stackable discounts avoids assuming every provider permits them.
 5. Snapshots preserve prices at creation time. Old links need a new calculation to reflect changed rates.
 
