@@ -26,4 +26,4 @@ Run npm ci and npm test with Node 24. The suite builds TypeScript and runs Node'
 |src/api.test.ts|18. Readiness returns only status|
 |src/api.test.ts|19. Reject private fields, nine workloads and foreign origins|
 
-The API suite uses in-memory SQLite and mock upstream HTTP. Local Chromium smoke checks also covered reload, manual fallback, adding a second provider, mobile overflow and email-disabled status. Hosted CI passed for cdf72f6 with the original 14 tests. The expanded suite passed locally. Live delivery and deployed Lighthouse remain unverified.
+The API suite uses in-memory SQLite and mock upstream HTTP. Local Chromium smoke checks also covered reload, manual fallback, adding a second provider, mobile overflow and email-disabled status. All 19 tests passed locally and on GitHub Actions for f01e345. The production image passed both smoke checks in CI. Live delivery and deployed Lighthouse remain unverified.

@@ -18,9 +18,9 @@ Dates use IST. Day numbers count from the first recorded session on December 22.
 
 ## Day 5 — 2026-12-26
 **Hours worked:** Assisted verification session, duration untracked.
-**Shipped today:** Verified clean npm installation, lint, type-check, build and 19 passing tests on Windows. Checked all 22 rate cards against the pricing file. Tested Chrome at 320, 390, 768, 1024 and 1440 pixels, including provider focus, reload, report breakdown, follow-up choice and page overflow. Reopened a temporary database from a second server instance and checked report metadata. Added Railway and Render origin detection, volume setup and a Docker CI smoke check. Verified the same report across two local processes. Fixed heading order and layout shift. Local mobile Lighthouse improved from 76/98/100 to 100/100/100. Public deployment remains pending.
+**Shipped today:** Verified clean npm installation, lint, type-check, build and 19 passing tests on Windows. Checked all 22 rate cards against the pricing file. Tested Chrome at 320, 390, 768, 1024 and 1440 pixels, including provider focus, reload, report breakdown, follow-up choice and page overflow. Reopened a temporary database from a second server instance and checked report metadata. Added Railway and Render origin detection, volume setup and a Docker CI smoke check. Verified the same report across two local processes. Fixed heading order and layout shift. Local mobile Lighthouse improved from 76/98/100 to 100/100/100. Pushed f01e345 with approval. GitHub Actions passed all 19 tests and the Docker restart check. Updated the checkout and Node setup actions after a runner warning. Public deployment remains pending.
 **Learned:** The browser test must focus the provider before testing focus retention. The clean install also warned that ESLint 9 is unsupported.
-**Stuck on:** Docker was unavailable. Hosted checks for these edits, persistent storage across a host restart, live intake and mail, mobile Lighthouse and customer evidence remain outstanding.
+**Stuck on:** Railway access, public deployment, live intake and mail, hosted mobile Lighthouse and customer evidence remain outstanding.
 **Tomorrow:** Verify the release window, hosting and provider configuration before a public launch.
 
 ## Original Day 1 plan

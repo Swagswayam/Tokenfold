@@ -38,7 +38,7 @@ No model was used to impersonate paying customers or manufacture dated progress.
 
 These scores assess the delivered project in its current state. They are a starting point for the applicant's own self-assessment.
 
-- **Discipline — 3/10.** The repository contains focused commits and repeatable checks, but the work took place in a single session and lacks the required longitudinal evidence of iteration.
+- **Discipline — 3/10.** The repository contains focused commits and repeatable checks, but only two distinct commit dates are recorded as of December 26. The assignment requires five dates within the window.
 - **Code quality — 7/10.** Strict types, validation and separate pricing functions make the central calculation auditable, while the browser module would benefit from smaller render functions and stronger automated interaction coverage.
 - **Design sense — 7/10.** The responsive comparison, visible commitment disclosure and screenshot-friendly headline give readers useful context, although the form still asks for estimates that many first-time users will struggle to supply.
 - **Problem-solving — 8/10.** The engine compares mutually exclusive migrations, avoids overlapping cache and batch credits, and checks the resulting totals across many input combinations, with quality equivalence still requiring workload-specific trials.
