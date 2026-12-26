@@ -15,6 +15,10 @@ footer {
   width: min(1120px, 92%);
   margin: auto;
 }
+main {
+  display: flow-root;
+  min-height: 100vh;
+}
 header {
   background: white;
   border-bottom: 1px solid #dde4dc;
@@ -123,7 +127,7 @@ h2 {
   font-size: 26px;
   letter-spacing: -1px;
 }
-h3 {
+h3, .workload-title {
   font-size: 19px;
   letter-spacing: -0.5px;
 }
@@ -351,7 +355,7 @@ footer {
 }
 @media (max-width: 860px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .art {
     width: 200px;
@@ -391,9 +395,7 @@ footer {
     gap: 12px;
     margin-top: 12px;
   }
-  .grid:last-child {
-    grid-template-columns: 1fr 1fr;
-  }
+
   .ai {
     font-size: 14px;
     padding: 16px 12px;
@@ -428,7 +430,86 @@ footer {
   .intro.row {
     font-size: 14px;
   }
-  h3 {
+  h3, .workload-title {
     font-size: 18px;
+  }
+}
+.breakdown {
+  background: #f3f8f2;
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+.breakdown .row {
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.breakdown .row:last-of-type {
+  border-top: 1px solid #cdd7cf;
+  padding-top: 10px;
+}
+.dark .privacy {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.hero,
+.results,
+dialog {
+  overflow-wrap: anywhere;
+}
+.layout > *,
+.option > * {
+  min-width: 0;
+}
+@media (max-width: 980px) {
+  .three {
+    grid-template-columns: 1fr 1fr;
+  }
+  .three label:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .plain,
+  summary {
+    min-height: 44px;
+  }
+  summary {
+    padding-block: 10px;
+  }
+  .ai {
+    padding-block: 6px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+  .option {
+    flex-wrap: wrap;
+  }
+  .option strong {
+    font-size: 16px;
+  }
+  .grid label {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+  }
+  .grid small {
+    align-self: start;
+    margin: 4px 0 0;
+  }
+}
+@media (max-width: 380px) {
+  .three {
+    grid-template-columns: 1fr;
+  }
+  .ai small {
+    display: inline-block;
+    margin-left: 4px;
+  }
+  nav {
+    gap: 5px;
+  }
+  nav button {
+    font-size: 13px;
   }
 }

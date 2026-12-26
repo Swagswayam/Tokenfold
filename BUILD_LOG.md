@@ -1,6 +1,6 @@
 # Build log
 
-The date below is the observed build session in IST. The actual release date was not provided. Hours are approximate elapsed assistant execution time. No prior or future work is implied.
+Dates use IST. Day numbers count from the first recorded session on December 22. The actual release date was not provided. Hours are approximate elapsed assistant execution time. No prior or future work is implied.
 
 ## Day 1 — 2026-12-22
 **Hours worked:** 0.22 (approximately 13 minutes of assisted execution)
@@ -9,7 +9,21 @@ The date below is the observed build session in IST. The actual release date was
 **Stuck on:** No connected GitHub account, host, provider keys, verified sender, interview evidence or submission URL. Hosted checks are outstanding.
 **Tomorrow:** Confirm the actual release window, talk to a paying user and test a real multi-job intake before revising the prompt.
 
-## Remaining plan
+## Day 4 — 2026-12-25
+**Hours worked:** Approximately 0.1 hours of assisted work, excluding waits. No timesheet available.
+**Shipped today:** Local changes only. Verified the green GitHub run on cdf72f6 and the original 14 tests. Reviewed provider prices, fixed partial-batch rounding, added per-line costs, improved mobile layout and keyboard focus, and added a SQLite readiness endpoint and five tests.
+**Learned:** With 100 requests and 80% batch, flooring 100 times (1 minus 0.8) loses a live request. Subtracting whole percentage points first preserves all 20.
+**Stuck on:** No evidence for December 23 or 24. Those dates are left open. No real interview or production delivery evidence.
+**Tomorrow:** Verify the clean build, mobile interactions and persistence.
+
+## Day 5 — 2026-12-26
+**Hours worked:** Assisted verification session, duration untracked.
+**Shipped today:** Verified clean npm installation, lint, type-check, build and 19 passing tests on Windows. Checked all 22 rate cards against the pricing file. Tested Chrome at 320, 390, 768, 1024 and 1440 pixels, including provider focus, reload, report breakdown, follow-up choice and page overflow. Reopened a temporary database from a second server instance and checked report metadata. Added Railway and Render origin detection, volume setup and a Docker CI smoke check. Verified the same report across two local processes. Fixed heading order and layout shift. Local mobile Lighthouse improved from 76/98/100 to 100/100/100. Public deployment remains pending.
+**Learned:** The browser test must focus the provider before testing focus retention. The clean install also warned that ESLint 9 is unsupported.
+**Stuck on:** Docker was unavailable. Hosted checks for these edits, persistent storage across a host restart, live intake and mail, mobile Lighthouse and customer evidence remain outstanding.
+**Tomorrow:** Verify the release window, hosting and provider configuration before a public launch.
+
+## Original Day 1 plan
 
 These are proposed milestones only. Append each dated entry after the corresponding day, including zero-hour days with a real reason.
 

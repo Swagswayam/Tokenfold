@@ -85,3 +85,29 @@ test("all rate cards and tasks have three choices and exact attribution", () => 
           );
         }
 });
+test("80% batch leaves exactly 20 live requests with two cache writes", () => {
+  const q = quote(
+    { ...sample, requests: 100, input: 4096, prefix: 100, batch: 80 },
+    models[1],
+  );
+  const credit = (4096 * (18 * 1.9 - 2 * 0.5)) / 1e6;
+  assert.ok(Math.abs(q.cache - credit) < 1e-12);
+  assert.ok(Math.abs(q.batch - (40 * (4096 * 2 + 500 * 10)) / 1e6) < 1e-12);
+});
+test("prefix threshold and block rounding", () => {
+  const credit = (input: number) =>
+    quote({ ...sample, input, prefix: 100 }, models[1]).cache;
+  assert.equal(credit(4095), 0);
+  assert.ok(credit(4096) > 0);
+  assert.equal(credit(4223), credit(4096));
+  assert.ok(credit(4224) > credit(4096));
+});
+test("DeepSeek windows stay separate and unsupported batch earns no credit", () => {
+  for (const m of models.filter((m) => m.provider === "DeepSeek")) {
+    const r = optimise({ ...sample, model: m.name, batch: 100 });
+    assert.equal(r.base.batch, 0);
+    assert.ok(r.base.cache > 0);
+    for (const o of r.options.filter((o) => o.m.provider === "DeepSeek"))
+      assert.equal(o.m.name.endsWith("off-peak"), m.name.endsWith("off-peak"));
+  }
+});

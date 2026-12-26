@@ -76,3 +76,25 @@ test("structured intake accepts provider JSON and fails closed on malformed data
   for (let n = 0; n < 3; n++) await post("/intake", input);
   assert.equal((await post("/intake", input)).status, 429);
 });
+test("readiness checks storage without returning report data", async () => {
+  const response = await http(base + "/healthz");
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true });
+});
+test("rejects private fields, excessive lines and foreign origins", async () => {
+  assert.equal(
+    (await post("/reports", [{ ...sample, email: "private@example.org" }]))
+      .status,
+    400,
+  );
+  assert.equal((await post("/reports", Array(9).fill(sample))).status, 400);
+  const response = await http(base + "/reports", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Origin: "https://other.example",
+    },
+    body: JSON.stringify([sample]),
+  });
+  assert.equal(response.status, 403);
+});

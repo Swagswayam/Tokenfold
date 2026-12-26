@@ -9,10 +9,10 @@ import {
 export function quote(l: Line, m: Model) {
   const unit = l.requests / 1e6;
   const list = unit * (l.input * m.input + l.output * m.output);
-  const deferred = m.batch ? l.batch / 100 : 0;
-  const batch = list * deferred * 0.5;
+  const deferred = m.batch ? l.batch : 0;
+  const batch = list * (deferred / 100) * 0.5;
   // Only synchronous requests benefit from caching. Budget one write per ten uses.
-  const count = Math.floor(l.requests * (1 - deferred));
+  const count = Math.floor((l.requests * (100 - deferred)) / 100);
   const writes = Math.ceil(count / 10);
   const prefix = Math.floor((l.input * l.prefix) / 100 / 128) * 128;
   const cache =

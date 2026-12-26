@@ -18,3 +18,17 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - name: Test production image with persistent storage
+        run: |
+          docker build -t tokenfold-ci .
+          docker run -d --name tokenfold -p 127.0.0.1:3000:3000 -v tokenfold-data:/data tokenfold-ci
+          trap 'docker logs tokenfold' EXIT
+          ready() {
+            curl -fsS --retry 8 --retry-all-errors --retry-delay 1 http://localhost:3000/healthz
+          }
+          ready
+          result=$(node scripts/smoke.mjs)
+          echo "$result"
+          docker restart tokenfold
+          ready
+          node scripts/smoke.mjs http://localhost:3000 "${result##*/}"

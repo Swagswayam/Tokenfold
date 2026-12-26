@@ -1,5 +1,7 @@
 # Automated checks
 
+After the build, run `npm run smoke -- http://localhost:3000` against a running server. The script in `scripts/smoke.mjs` checks readiness, assets, report creation, saved inputs and totals, social tags and PNG dimensions. Supply the printed report UUID as a second argument after restarting to verify persistence. GitHub Actions runs both passes against the Docker image with a named volume.
+
 Run npm ci and npm test with Node 24. The suite builds TypeScript and runs Node's test runner. After building, run either file individually with node --test dist/core.test.js or node --test dist/api.test.js.
 
 |Source|Test coverage|
@@ -18,5 +20,10 @@ Run npm ci and npm test with Node 24. The suite builds TypeScript and runs Node'
 |src/api.test.ts|12. Reservation 401 is rejected|
 |src/api.test.ts|13. Private leads stay out of public HTML and JSON, mock mail contains the correct URL and the PNG endpoint responds|
 |src/api.test.ts|14. Valid mocked intake succeeds, malformed responses, oversized text and excessive requests fail|
+|src/core.test.ts|15. Partial batch preserves 20 live requests and charges two writes|
+|src/core.test.ts|16. Cache threshold and 128-token block boundaries|
+|src/core.test.ts|17. DeepSeek window selection and lack of batch credit|
+|src/api.test.ts|18. Readiness returns only status|
+|src/api.test.ts|19. Reject private fields, nine workloads and foreign origins|
 
-The API suite uses in-memory SQLite and mock upstream HTTP. Local Chromium smoke checks also covered reload, manual fallback, adding a second provider, mobile overflow and email-disabled status. Live provider delivery, hosted CI and deployed Lighthouse remain unverified.
+The API suite uses in-memory SQLite and mock upstream HTTP. Local Chromium smoke checks also covered reload, manual fallback, adding a second provider, mobile overflow and email-disabled status. Hosted CI passed for cdf72f6 with the original 14 tests. The expanded suite passed locally. Live delivery and deployed Lighthouse remain unverified.

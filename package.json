@@ -6,6 +6,7 @@
     "test": "npm run build && node --test dist/*.test.js",
     "build": "tsc",
     "start": "node dist/server.js",
+    "smoke": "node scripts/smoke.mjs",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit"
   },

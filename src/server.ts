@@ -8,7 +8,18 @@ import { intake, lines, prompt } from "./schema.js";
 import { report } from "./engine.js";
 const env = process.env;
 const port = Number(env.PORT || 3000);
-const origin = new URL(env.PUBLIC_URL || "http://localhost:" + port).origin;
+const hostedUrl = env.RAILWAY_PUBLIC_DOMAIN
+  ? "https://" + env.RAILWAY_PUBLIC_DOMAIN
+  : env.RENDER_EXTERNAL_URL;
+const origin = new URL(
+  env.PUBLIC_URL || hostedUrl || "http://localhost:" + port,
+).origin;
+if (
+  env.RAILWAY_PROJECT_ID &&
+  !env.RAILWAY_VOLUME_MOUNT_PATH &&
+  env.DEEPSEEK_API_KEY
+)
+  throw Error("Attach persistent storage before enabling paid intake.");
 const db = new DatabaseSync(env.DB_PATH || "tokenfold.sqlite");
 db.exec(`PRAGMA journal_mode=WAL;
 CREATE TABLE IF NOT EXISTS reports(id TEXT PRIMARY KEY, data TEXT, created INTEGER);
@@ -63,6 +74,10 @@ export const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url || "/", origin).pathname;
     if (req.method === "GET") {
+      if (path === "/healthz") {
+        db.prepare("SELECT 1 FROM reports LIMIT 1").get();
+        return json({ ok: true });
+      }
       if (Object.hasOwn(assets, path))
         return send(
           200,
