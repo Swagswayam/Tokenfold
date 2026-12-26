@@ -17,4 +17,4 @@ This engineering record complements [BUILD_LOG.md](BUILD_LOG.md). Dates follow t
 
 ## Release checks
 
-Verify public access without an account, repeat the report lookup across deploys and check real intake and email delivery. Record the durable URL and hosted measurements only after verification.
+The [Netlify site](https://tokenfold-swagswayam.netlify.app/) passed signed-out browser checks on December 26. The managed PostgreSQL migration applied successfully. Review the saved report again after the next deploy. Real intake and inbox delivery still need verification.

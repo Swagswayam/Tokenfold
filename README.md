@@ -2,7 +2,7 @@
 
 Tokenfold helps engineers and founders estimate how much of their monthly LLM bill they could cut. Compare up to eight workloads across six providers, inspect the assumptions and share an estimate with a teammate before committing to a migration.
 
-[Watch the browser demo](media/demo.mp4) · [Deployment checklist](SUBMISSION.md) · Live URL pending hosting access
+[Watch the browser demo](media/demo.mp4) · [Deployment checklist](SUBMISSION.md) · [Open Tokenfold](https://tokenfold-swagswayam.netlify.app/)
 
 ![Workload editor](media/editor.png)
 ![Savings dashboard](media/report.png)
@@ -35,6 +35,8 @@ Export variables in the shell or use the host's secret settings. No dotenv loade
 ## Deploy
 
 ### Netlify with managed PostgreSQL
+
+[Production](https://tokenfold-swagswayam.netlify.app/) runs application revision 5c6ef06 on the Free plan. The CLI remote build used a clean GitHub source snapshot in Netlify Git. Future GitHub pushes require a new deployment unless continuous deployment is configured. On December 26, 2026 the signed-out mobile Lighthouse run scored 100 performance, 100 accessibility and 92 best practices.
 
 Use the repository root as the base directory on a Free team. The build in `netlify.toml` compiles TypeScript and copies only browser files into `site/`. Leave production access public. Netlify applies the schema in `netlify/database/migrations/` and supplies the database connection. Verify that the database is provisioned before testing. The function uses Netlify's client IP and production URL. Do not set DB_PATH or TRUST_PROXY here. Set PUBLIC_URL only for a custom origin.
 

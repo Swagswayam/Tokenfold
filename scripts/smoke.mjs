@@ -22,7 +22,9 @@ assert.match(await (await request("/")).text(), /Tokenfold/);
 for (const asset of ["/app.js", "/engine.js", "/catalog.js", "/style.css"])
   assert.match(
     (await request(asset)).headers.get("content-type"),
-    /text\/(javascript|css)/,
+    asset.endsWith(".css")
+      ? /^text\/css(?:;|$)/i
+      : /^(?:text|application)\/javascript(?:;|$)/i,
   );
 
 // Reuse an ID after restart to check persistence without creating another report.
